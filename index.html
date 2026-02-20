@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>نظام إدارة المنتجات | محمد صبري</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <!-- استيراد خط Cairo -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- ربط ملف الـ CSS الخارجي -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ========== شاشة تسجيل الدخول ========== -->
+<div id="loginPage">
+    <div class="login-container" id="loginContainer"></div>
+</div>
+
+<!-- ========== الواجهة الرئيسية ========== -->
+<div id="mainApp">
+    <div class="menu">
+        <ul>
+            <li class="profile">
+                <div class="img-box">
+                    <img id="menuProfileImg" src="" alt="الملف الشخصي" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2250%22 height=%2250%22 viewBox=%220 0 24 24%22 fill=%22%2394a3b8%22><path d=%22M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z%22/></svg>'" />
+                </div>
+                <h2 id="menuUsername">مستخدم</h2>
+            </li>
+            <!-- القائمة الجانبية -->
+            <li><a href="#" class="active" data-section="dashboard"><i class="fas fa-home"></i><p>لوحة التحكم</p></a></li>
+            <li><a href="#" data-section="purchases"><i class="fas fa-truck"></i><p>المشتريات</p></a></li>
+            <li><a href="#" data-section="purchaseReturns"><i class="fas fa-undo"></i><p>مردودات المشتريات</p></a></li>
+            <li><a href="#" data-section="sales"><i class="fas fa-shopping-cart"></i><p>المبيعات</p></a></li>
+            <li><a href="#" data-section="salesReturns"><i class="fas fa-undo"></i><p>مردودات المبيعات</p></a></li>
+            <li><a href="#" data-section="inventory"><i class="fas fa-boxes"></i><p>المخزون</p></a></li>
+            <li><a href="#" data-section="employees"><i class="fas fa-user-tie"></i><p>الموظفين</p></a></li>
+            <li><a href="#" data-section="attendance"><i class="fas fa-calendar-check"></i><p>الحضور والغياب</p></a></li>
+            <li><a href="#" data-section="settings"><i class="fas fa-cog"></i><p>الإعدادات</p></a></li>
+            <li class="log-out"><a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i><p>تسجيل الخروج</p></a></li>
+        </ul>
+    </div>
+
+    <div class="content">
+        <!-- لوحة التحكم -->
+        <div id="dashboard" class="section active">
+            <div class="title-info"><p>لوحة التحكم</p><i class="fas fa-chart-bar"></i></div>
+            <div class="data-info">
+                <div class="box"><i class="fas fa-shopping-cart"></i><div class="data"><p>إجمالي المشتريات</p><span id="totalPurchases">0.00</span></div></div>
+                <div class="box"><i class="fas fa-dollar-sign"></i><div class="data"><p>إجمالي المبيعات</p><span id="totalSales">0.00</span></div></div>
+                <div class="box"><i class="fas fa-users"></i><div class="data"><p>مرتبات الموظفين</p><span id="totalSalaries">0.00</span></div></div>
+                <div class="box"><i class="fas fa-chart-line"></i><div class="data"><p>الربح الكلي</p><span id="totalProfit">0.00</span></div></div>
+                <div class="box"><i class="fas fa-wallet"></i><div class="data"><p>الربح الصافي</p><span id="netProfit">0.00</span></div></div>
+            </div>
+        </div>
+
+        <!-- قسم المشتريات -->
+        <div id="purchases" class="section">
+            <div class="title-info"><p>المشتريات</p><i class="fas fa-truck"></i></div>
+            <div class="form-container">
+                <h3 style="text-align:center; margin-bottom:15px; color:var(--accent);">فاتورة مشتريات</h3>
+                <div class="form-row">
+                    <div class="form-group"><input type="text" id="purchaseTitle" placeholder="اسم المنتج" /></div>
+                    <div class="form-group"><input type="text" id="purchaseProductCode" placeholder="كود المنتج (اختياري)" /></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><input type="number" step="0.01" id="purchasePriceInput" placeholder="سعر الشراء" /></div>
+                    <div class="form-group"><input type="number" step="0.01" id="purchaseSalePriceInput" placeholder="سعر البيع" /></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><input type="number" step="0.01" id="purchaseCount" placeholder="الكمية" value="" /></div>
+                    <div class="form-group"><input type="text" id="purchaseUnitInput" placeholder="الوحدة (كجم، قطعة...)" /></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><input type="text" id="purchaseCategoryInput" placeholder="اكتب اسم الفئة يدويًا..." /></div>
+                </div>
+                <button id="createPurchaseBtn">حفظ فاتورة المشتريات</button>
+            </div>
+            <table id="purchasesTable">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>اسم المنتج</th>
+                        <th>كود المنتج</th>
+                        <th>الوحدة</th>
+                        <th>الفئة</th>
+                        <th>سعر الشراء</th>
+                        <th>سعر البيع</th>
+                        <th>الكمية</th>
+                        <th>الإجمالي</th>
+                        <th>الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody id="purchasesList"></tbody>
+            </table>
+        </div>
+
+        <!-- قسم مردودات المشتريات -->
+        <div id="purchaseReturns" class="section">
+            <div class="title-info"><p>مردودات المشتريات</p><i class="fas fa-undo"></i></div>
+            <div class="form-container">
+                <div class="form-row">
+                    <div class="form-group">
+                        <select id="returnPurchaseProductSelect">
+                            <option value="">اختر منتجًا من المشتريات</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><input type="number" id="returnPurchasePrice" placeholder="سعر الشراء" step="0.01" readonly /></div>
+                    <div class="form-group"><input type="number" id="returnPurchaseQuantity" placeholder="الكمية المرتجعة" value="" step="0.01" /></div>
+                </div>
+                <button id="savePurchaseReturnBtn">حفظ مردود المشتريات</button>
+            </div>
+            <table id="purchaseReturnsTable">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>اسم المنتج</th>
+                        <th>كود المنتج</th>
+                        <th>الوحدة</th>
+                        <th>سعر الشراء</th>
+                        <th>الكمية</th>
+                        <th>التاريخ</th>
+                    </tr>
+                </thead>
+                <tbody id="purchaseReturnsList"></tbody>
+            </table>
+        </div>
+
+        <!-- قسم المبيعات -->
+        <div id="sales" class="section">
+            <div class="title-info"><p>المبيعات</p><i class="fas fa-shopping-cart"></i></div>
+            <div class="form-container">
+                <div class="form-row">
+                    <div class="form-group"><input type="text" id="invoiceCustomerName" placeholder="اسم العميل" /></div>
+                    <div class="form-group"><input type="text" id="invoiceCustomerPhone" placeholder="رقم الهاتف" /></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <input type="text" id="invoiceProductNameInput" placeholder="اكتب اسم المنتج للبحث..." />
+                    </div>
+                    <div class="form-group">
+                        <button type="button" id="searchProductBtn" style="width:auto; padding:10px 15px;">بحث</button>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><input type="text" id="invoiceProductCodeDisplay" placeholder="كود المنتج" readonly /></div>
+                    <div class="form-group"><input type="number" id="invoiceSalePrice" placeholder="سعر البيع" step="0.01" readonly /></div>
+                    <div class="form-group"><input type="number" id="invoiceQuantity" placeholder="الكمية" value="" step="0.01" /></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><input type="text" id="invoiceName" placeholder="اسم الفاتورة (اختياري)" /></div>
+                </div>
+                <button id="saveInvoiceBtn">حفظ فاتورة المبيعات</button>
+            </div>
+            <table id="salesTable">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>اسم الفاتورة</th>
+                        <th>العميل</th>
+                        <th>الهاتف</th>
+                        <th>المنتج</th>
+                        <th>كود المنتج</th>
+                        <th>الوحدة</th>
+                        <th>الكمية</th>
+                        <th>الإجمالي</th>
+                        <th>الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody id="salesList"></tbody>
+            </table>
+        </div>
+
+        <!-- قسم مردودات المبيعات -->
+        <div id="salesReturns" class="section">
+            <div class="title-info"><p>مردودات المبيعات</p><i class="fas fa-undo"></i></div>
+            <div class="form-container">
+                <div class="form-row">
+                    <div class="form-group">
+                        <select id="returnSaleProductSelect">
+                            <option value="">اختر منتجًا من فواتير المبيعات</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><input type="number" id="returnSalePrice" placeholder="سعر البيع" step="0.01" readonly /></div>
+                    <div class="form-group"><input type="number" id="returnSaleQuantity" placeholder="الكمية المرتجعة" value="" step="0.01" min="" /></div>
+                </div>
+                <button id="saveSalesReturnBtn">حفظ مردود المبيعات</button>
+            </div>
+            <table id="salesReturnsTable">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>اسم المنتج</th>
+                        <th>كود المنتج</th>
+                        <th>الوحدة</th>
+                        <th>سعر البيع</th>
+                        <th>الكمية</th>
+                        <th>التاريخ</th>
+                    </tr>
+                </thead>
+                <tbody id="salesReturnsList"></tbody>
+            </table>
+        </div>
+
+        <!-- قسم المخزون -->
+        <div id="inventory" class="section">
+            <div class="title-info"><p>المخزون</p><i class="fas fa-boxes"></i></div>
+            <table id="inventoryTable">
+                <thead>
+                    <tr>
+                        <th>كود الصنف</th>
+                        <th>اسم الصنف</th>
+                        <th>الوحدة</th>
+                        <th>سعر الشراء</th>
+                        <th>سعر البيع</th>
+                        <th>الكمية</th>
+                        <th>القيمة</th>
+                    </tr>
+                </thead>
+                <tbody id="inventoryList"></tbody>
+            </table>
+        </div>
+
+        <!-- قسم الموظفين -->
+        <div id="employees" class="section">
+            <div class="title-info"><p>إدارة الموظفين</p><i class="fas fa-user-tie"></i></div>
+            <div class="form-container">
+                <div class="form-row">
+                    <div class="form-group"><input type="text" id="empName" placeholder="اسم الموظف" /></div>
+                    <div class="form-group"><input type="text" id="empNationalId" placeholder="الرقم القومي" /></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><input type="text" id="empPhone" placeholder="رقم الهاتف" /></div>
+                    <div class="form-group"><input type="text" id="empJob" placeholder="الوظيفة" /></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><input type="number" step="0.01" id="empSalary" placeholder="المرتب الأساسي" /></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><input type="number" step="0.01" id="empIncentives" placeholder="الحوافز" value="" /></div>
+                    <div class="form-group"><input type="number" step="0.01" id="empAllowances" placeholder="البدلات" value="" /></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><input type="number" step="0.01" id="empBonuses" placeholder="المكافآت" value="" /></div>
+                </div>
+                <button id="saveEmployeeBtn">حفظ الموظف</button>
+            </div>
+            <table id="employeesTable">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>الاسم</th>
+                        <th>الرقم القومي</th>
+                        <th>الهاتف</th>
+                        <th>الوظيفة</th>
+                        <th>المرتب الصافي</th>
+                        <th>الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody id="employeesList"></tbody>
+            </table>
+        </div>
+
+        <!-- قسم الحضور والغياب -->
+        <div id="attendance" class="section">
+            <div class="title-info"><p>الحضور والغياب</p><i class="fas fa-calendar-check"></i></div>
+            <div class="att-controls">
+                <div class="form-group">
+                    <label style="font-size:12px; display:block; margin-bottom:5px;">السنة</label>
+                    <input type="number" id="attYear" value="2024" />
+                </div>
+                <div class="form-group">
+                    <label style="font-size:12px; display:block; margin-bottom:5px;">الشهر</label>
+                    <select id="attMonth">
+                        <option value="0">يناير</option>
+                        <option value="1">فبراير</option>
+                        <option value="2">مارس</option>
+                        <option value="3">أبريل</option>
+                        <option value="4">مايو</option>
+                        <option value="5">يونيو</option>
+                        <option value="6">يوليو</option>
+                        <option value="7">أغسطس</option>
+                        <option value="8">سبتمبر</option>
+                        <option value="9">أكتوبر</option>
+                        <option value="10">نوفمبر</option>
+                        <option value="11">ديسمبر</option>
+                    </select>
+                </div>
+                <div class="form-group" style="flex:1; display:flex; justify-content:flex-end; align-items:flex-end;">
+                    <button id="loadAttendanceBtn" class="btn-accent" style="width:auto; padding:10px 20px;">عرض الشهر</button>
+                </div>
+            </div>
+            <div class="att-table-container">
+                <table class="att-table" id="attTable">
+                    <thead id="attHead"></thead>
+                    <tbody id="attBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="deleted" class="section">
+            <div class="title-info"><p>المحذوفات</p><i class="fas fa-trash"></i></div>
+            <table id="deletedTable">
+                <thead><tr><th>#</th><th>الاسم</th><th>السعر</th><th>الكمية</th><th>الإجراءات</th></tr></thead>
+                <tbody id="deletedList"></tbody>
+            </table>
+        </div>
+
+        <div id="settings" class="section">
+            <div class="title-info"><p>الإعدادات</p><i class="fas fa-cog"></i></div>
+            <div class="form-container" style="text-align:center;">
+                <p>اسم المستخدم: <strong id="settingsUsername">-</strong></p>
+                <div class="profile-preview" style="margin:20px auto; width:120px; height:120px;">
+                    <img id="settingsProfileImg" src="" alt="الملف الشخصي" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22120%22 viewBox=%220 0 24 24%22 fill=%22%2394a3b8%22><path d=%22M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z%22/></svg>'" />
+                </div>
+                <div style="margin: 20px 0; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+                    <button id="exportDataBtn" class="btn-success" style="width:auto;"><i class="fas fa-file-export"></i> تصدير البيانات (شامل)</button>
+                    <input type="file" id="importFile" accept=".json" multiple style="display:none;" />
+                    <button id="importDataBtn" class="btn-accent" style="width:auto; background:var(--accent);"><i class="fas fa-file-import"></i> استيراد البيانات</button>
+                </div>
+                <button id="clearDataBtn" class="btn-danger" style="width:auto; margin-top:10px;">مسح جميع البيانات</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="footer">
+    <button id="printCurrentBtn" class="btn-success"><i class="fas fa-print"></i> طباعة التقرير</button>
+    <button id="sumByNameBtn" class="btn-accent"><i class="fas fa-calculator"></i> المجموع حسب الاسم</button>
+    <button id="sumByCategoryBtn" class="btn-accent"><i class="fas fa-calculator"></i> المجموع حسب الفئة</button>
+    <button id="inquiryBtn" class="btn-accent"><i class="fas fa-search"></i> استعلام</button>
+</div>
+
+<!-- ربط ملف الـ JavaScript الخارجي -->
+<script src="script.js"></script>
+</body>
+</html>

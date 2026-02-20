@@ -1,0 +1,528 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+:root {
+    --bg-main: #0f172a;
+    --bg-panel: #1e293b;
+    --text-light: #f8fafc;
+    --text-muted: #ffffff;
+    --accent: #0ea5e9;
+    --accent-hover: #0284c7;
+    --border: #334155;
+    --success: rgb(34, 197, 94);
+    --warning: gold;
+    --danger: rgb(248, 20, 20);
+}
+body {
+    background-color: var(--bg-main);
+    color: var(--text-light);
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+}
+/* ========== شاشة تسجيل الدخول ========== */
+#loginPage {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+    padding: 20px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+.login-container {
+    background: var(--bg-panel);
+    padding: 40px;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    border: 1px solid var(--border);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+    border-radius: 50px;
+    border: 9px dashed #4ecdc4;
+    box-shadow: 0 4px 50px -1px rgb(65, 206, 253);
+    position: relative;
+    z-index: 1001;
+}
+.login-container h2 {
+    margin-bottom: 20px;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text-light);
+}
+.login-msg {
+    color: var(--danger);
+    font-size: 14px;
+    margin-top: 10px;
+    min-height: 20px;
+    display: none;
+}
+.profile-preview {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    margin: 0 auto 20px;
+    overflow: hidden;
+    background: #0f172a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: 40px;
+}
+.profile-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.login-input {
+    width: 100%;
+    padding: 12px 15px;
+    margin: 10px 0;
+    border: 1px solid var(--border);
+    background: #0f172a;
+    color: white;
+    text-align: right;
+    border-radius: 15px;
+    transition: border-color 0.3s;
+    border: 5px double #a7fff2;
+}
+.login-input:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+.login-input:read-only {
+    opacity: 0.7;
+    cursor: not-allowed;
+    background-color: #162032;
+}
+.login-btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 15px;
+    background: var(--accent);
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background 0.3s;
+    font-weight: 600;
+    border: 3px solid #123;
+}
+.login-btn:hover {
+    background: var(--accent-hover);
+}
+/* ========== الواجهة الرئيسية ========== */
+#mainApp {
+    display: none;
+    width: 100%;
+    flex: 1;
+    display: flex;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+#mainApp.visible {
+    opacity: 1;
+}
+/* القائمة الجانبية */
+.menu {
+    background-color: var(--bg-panel);
+    width: 70px;
+    height: 100vh;
+    padding: 15px 5px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    transition: width 0.5s ease;
+    position: fixed;
+    right: 0;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    scrollbar-width: none;
+    border-left: 1px solid var(--border);
+}
+.menu::-webkit-scrollbar { display: none; }
+.menu:hover { width: 260px; }
+.menu ul { list-style: none; display: flex; flex-direction: column; margin: 0; padding: 0; flex: 1; }
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 8px;
+    margin-bottom: 20px;
+    flex-shrink: 0;
+}
+.img-box {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid var(--accent);
+    flex-shrink: 0;
+    background: #0f172a;
+}
+.img-box img { width: 100%; height: 100%; object-fit: cover; }
+.profile h2 {
+    font-size: 18px;
+    text-transform: capitalize;
+    white-space: nowrap;
+    display: none;
+    color: var(--text-light);
+}
+.menu:hover .profile h2 { display: block; }
+.menu ul li a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 10px;
+    margin: 8px 6px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--text-muted);
+    transition: all 0.3s;
+    white-space: nowrap;
+    overflow: hidden;
+    min-height: 44px;
+    line-height: 1;
+    border: 1px solid transparent;
+    cursor: pointer;
+}
+.menu ul li a p { display: none; }
+.menu:hover ul li a p { display: block; }
+.menu ul li a i {
+    font-size: 22px;
+    min-width: 24px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.menu ul li a:hover, .menu ul li a.active {
+    background-color: rgba(14, 165, 233, 0.1);
+    color: var(--accent);
+    border: 1px solid rgba(14, 165, 233, 0.2);
+}
+.log-out { margin-top: auto; }
+.log-out a {
+    background-color: rgb(255, 0, 0);
+    color: var(--danger);
+    border: 1px solid rgb(255, 0, 0);
+}
+.log-out a:hover {
+    background-color: var(--danger);
+    color: white;
+}
+/* منطقة المحتوى */
+.content {
+    flex: 1;
+    padding: 10px;
+    margin-right: 70px;
+    transition: margin-right 0.4s;
+    margin-bottom: 70px;
+}
+.menu:hover ~ .content { margin-right: 260px; }
+/* العناوين والبطاقات */
+.title-info {
+    background-color: var(--bg-panel);
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: 12px;
+    margin: 10px 0;
+    border: 1px solid var(--border);
+    border: 3px solid #0284c7;
+}
+.data-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 20px 0;
+}
+.data-info .box {
+    background-color: var(--bg-panel);
+    height: 100px;
+    flex: 1;
+    min-width: 120px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 20px;
+    transition: all 0.3s;
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    box-shadow: 0 4px 6px -1px rgb(65, 153, 253);
+}
+.data-info .box:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    transform: translateY(-2px);
+    cursor: pointer;
+    border-top: 3px solid var(--text-light);
+}
+.data-info .box i { font-size: 24px; color: var(--accent); }
+.data-info .box .data p { font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
+.data-info .box .data span { font-size: 18px; font-weight: bold; color: var(--text-light); }
+/* الجداول */
+table {
+    width: 100%;
+    border-spacing: 8px;
+    margin-top: 15px;
+    font-size: 13px;
+}
+th, td {
+    background-color: var(--bg-panel);
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+    vertical-align: middle;
+    border: 1px solid var(--border);
+    color: var(--text-light);
+}
+th {
+    background-color: rgba(14, 165, 233, 0.2);
+    color: var(--accent);
+    font-size: 14px;
+    font-weight: 700;
+}
+.price {
+    background-color: rgba(34, 197, 94, 0.15);
+    color: #4ade80;
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-size: 12px;
+    border: 1px solid rgba(34, 197, 94, 0.3);
+}
+.count {
+    background-color: rgba(234, 179, 8, 0.15);
+    color: #facc15;
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-size: 12px;
+    border: 1px solid rgba(234, 179, 8, 0.3);
+}
+/* الأزرار والحقول */
+.actions-cell {
+    min-width: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px !important;
+}
+.action-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    margin: 0 !important;
+    padding: 6px;
+    transition: transform 0.2s;
+}
+.btn-edit { color: var(--success); }
+.btn-delete { color: var(--danger); }
+.btn-restore { color: var(--success); }
+.btn-perm-delete { color: var(--danger); }
+.form-container {
+    background: var(--bg-panel);
+    padding: 20px;
+    border-radius: 12px;
+    margin: 20px 0;
+    border: 1px solid var(--border);
+}
+.form-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+.form-group { flex: 1; min-width: 150px; }
+input, select, button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #0f172a;
+    color: white;
+    text-align: right;
+    transition: border-color 0.3s;
+}
+input:focus, select:focus { outline: none; border-color: var(--accent); }
+button {
+    border: none;
+    background: var(--accent);
+    color: white;
+    text-align: center;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.3s;
+}
+button:hover { background: var(--accent-hover); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-accent { background: var(--accent); }
+.btn-danger { background: var(--danger); }
+.btn-success { background: var(--success); color: white; border: none; }
+.section { display: none; }
+.section.active { display: block; }
+/* الفوتر */
+.footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 70px;
+    background: var(--bg-panel);
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    z-index: 99;
+    border-top: 1px solid var(--border);
+    transition: right 0.4s;
+}
+.menu:hover ~ .content ~ .footer,
+.menu:hover + .content ~ .footer { right: 260px; }
+.footer button {
+    width: auto;
+    padding: 10px 15px;
+    font-size: 14px;
+    white-space: nowrap;
+}
+/* ==================== قسم الحضور والغياب ==================== */
+.att-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg-panel);
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+    gap: 10px;
+    border: 1px solid var(--border);
+}
+.att-controls .form-group {
+    flex: 0 0 150px;
+    margin-bottom: 0;
+}
+.att-table-container {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg-panel);
+    padding: 5px;
+    max-height: 70vh;
+}
+.att-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 4px;
+    min-width: 2000px;
+}
+.att-table th, .att-table td {
+    padding: 8px 4px;
+    font-size: 12px;
+    min-width: 35px;
+    height: 50px;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+.att-table th:nth-child(1), .att-table td:nth-child(1),
+.att-table th:nth-child(2), .att-table td:nth-child(2) {
+    position: sticky;
+    right: 0;
+    z-index: 10;
+    background-color: var(--bg-panel);
+    border-right: 2px solid var(--accent);
+}
+.att-table th:nth-child(2), .att-table td:nth-child(2) {
+    right: 45px;
+    z-index: 9;
+    border-right: none;
+}
+.att-table th:nth-child(1) { z-index: 12; }
+.att-table th:nth-child(2) { z-index: 11; }
+.day-cell {
+    cursor: pointer;
+    transition: all 0.2s;
+    border-radius: 4px;
+    font-weight: bold;
+    position: relative;
+}
+.day-cell:hover {
+    opacity: 0.8;
+    transform: scale(1.1);
+}
+.day-cell.present {
+    background-color: rgba(34, 197, 94, 0.15);
+    color: #4ade80;
+    border: 1px solid rgba(34, 197, 94, 0.3);
+}
+.day-cell.absent {
+    background-color: rgba(248, 20, 20, 0.15);
+    color: #ff4d4d;
+    border: 1px solid rgba(248, 20, 20, 0.3);
+}
+.month-action-cell {
+    min-width: 160px;
+    padding: 0 5px;
+}
+.month-deduction-input {
+    width: 80%;
+    padding: 5px;
+    margin-bottom: 5px;
+    text-align: center;
+    font-size: 12px;
+    background: rgba(0,0,0,0.3);
+    border: 1px solid var(--border);
+    color: white;
+    border-radius: 4px;
+}
+.pay-btn {
+    background-color: var(--accent);
+    color: white;
+    border: none;
+    padding: 6px;
+    width: 100%;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+.pay-btn:hover { background-color: var(--accent-hover); }
+.pay-btn:disabled {
+    background-color: #475569;
+    color: #94a3b8;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+@media (max-width: 768px) {
+    .menu { width: 70px; }
+    .menu:hover { width: 220px; }
+    .content { margin-right: 70px; margin-bottom: 80px; }
+    .menu:hover ~ .content { margin-right: 220px; }
+    .footer { right: 0; }
+    .menu:hover ~ .content ~ .footer { right: 220px; }
+    .form-row { flex-direction: column; }
+    .action-btn { font-size: 12px; }
+    th, td { padding: 6px; font-size: 11px; }
+    .actions-cell { gap: 4px; min-width: 160px; }
+    .footer button { padding: 6px 12px; font-size: 12px; }
+    .att-controls .form-group { flex: 1 1 100%; }
+}
